@@ -41,7 +41,7 @@ export function parseResult(res) {
 const LOCALITY = {
   local: { tone: 'ok', label: 'Local', note: 'Text sent for embedding stays on this machine.' },
   remote: { tone: 'warn', label: 'Remote', note: 'The endpoint or the selected model runs on another machine, so vault text leaves this host.' },
-  unknown: { tone: 'warn', label: 'Unknown', note: 'No local model qualifies. Total Recall may try a hosted provider, which would send vault text off this machine.' },
+  unknown: { tone: 'warn', label: 'Unknown', note: 'No local model qualifies. Present may try a hosted provider, which would send vault text off this machine.' },
 };
 
 export class EmbeddingsHome extends HTMLElement {
@@ -71,7 +71,7 @@ export class EmbeddingsHome extends HTMLElement {
 
   async load() {
     if (!this.host) {
-      const error = 'No Total Recall host is connected, so the plugin operations cannot run.';
+      const error = 'No Present host is connected, so the plugin operations cannot run.';
       this.status = { phase: 'unavailable', error };
       this.models = { phase: 'unavailable', error };
       this.render();
@@ -327,7 +327,7 @@ export class EmbeddingsHome extends HTMLElement {
       <header>
         <div>
           <h1>Embeddings</h1>
-          <p>Vectors behind Total Recall search for this brain</p>
+          <p>Vectors behind Present search for this brain</p>
         </div>
         <button id="refresh" type="button" class="refresh" ${loading || !this.host ? 'disabled' : ''}>${loading ? 'Reading' : 'Refresh'}</button>
       </header>

@@ -97,7 +97,7 @@ test('Home reads real JSON operations and runs mutations only on a click', () =>
   assert.ok(/addEventListener\('click', \(\) => this\.runBenchmark\(\)\)/.test(source), 'benchmark is bound to a click');
   const load = source.slice(source.indexOf('async load()'), source.indexOf('async act('));
   assert.ok(!/pull|benchmark/.test(load), 'load runs no benchmark or pull');
-  assert.ok(source.includes('No Total Recall host is connected'), 'explicit unavailable state');
+  assert.ok(source.includes('No Present host is connected'), 'explicit unavailable state');
 });
 
 test('Home uses observed provider and benchmark fields', () => {

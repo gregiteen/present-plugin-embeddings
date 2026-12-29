@@ -1,6 +1,6 @@
 ---
 name: Embeddings
-description: Local embedding provider, model roster and vault vector coverage for a Total Recall brain.
+description: Local embedding provider, model roster and vault vector coverage for a Present brain.
 colors:
   primary: "#06b6d4"
   primary-hover: "#22d3ee"
@@ -81,7 +81,7 @@ components:
 
 ## Overview
 
-An operator console for the vectors behind Total Recall search. It answers four questions, in this order: which provider serves vectors and whether text stays on this machine, how much of the vault has a usable vector, which models the endpoint offers, and how fast the selected model embeds. Every figure comes from the plugin's own JSON operations. Anything not reported renders as a dash, never as a guess.
+An operator console for the vectors behind Present search. It answers four questions, in this order: which provider serves vectors and whether text stays on this machine, how much of the vault has a usable vector, which models the endpoint offers, and how fast the selected model embeds. Every figure comes from the plugin's own JSON operations. Anything not reported renders as a dash, never as a guess.
 
 ## Colors
 
