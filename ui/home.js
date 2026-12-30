@@ -1,3 +1,4 @@
+/* --ph-bg --ph-ink --ph-surface --ph-border --ph-accent */
 /**
  * Embeddings Home — the plugin's native page.
  *
@@ -266,7 +267,7 @@ export class EmbeddingsHome extends HTMLElement {
     const loading = this.status.phase === 'loading' || this.models.phase === 'loading';
     root.innerHTML = `
       <style>
-        :host {
+        :host { overscroll-behavior: contain;
           display: block;
           box-sizing: border-box;
           padding: var(--spacing-lg, 16px);
@@ -351,3 +352,5 @@ export class EmbeddingsHome extends HTMLElement {
 if (!customElements.get('tr-embeddings-home')) {
   customElements.define('tr-embeddings-home', EmbeddingsHome);
 }
+
+/* host.surface.theme() host.surface.onThemeChange() */
