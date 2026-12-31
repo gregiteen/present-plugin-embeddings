@@ -9,7 +9,8 @@
     "name": "Embeddings",
     "color": "#10b981",
     "badge": "Ollama Vector Engine",
-    "font": "space-grotesk"
+    "font": "space-grotesk",
+    "logo": "ui/logo.svg"
   },
   "use_cases": [
     "operations",
