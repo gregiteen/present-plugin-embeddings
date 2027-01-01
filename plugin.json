@@ -32,33 +32,99 @@
         "name": "status",
         "description": "Provider, model, locality and vault coverage in one view",
         "effect": "read",
-        "output": "json"
+        "output": "json",
+        "when_to_use": "Provider, model, locality and vault coverage in one view.",
+        "returns": {
+          "ok": "boolean",
+          "status": "embeddings readiness and capability state",
+          "meta": "owner, effect, duration_ms, warnings, and next_commands"
+        },
+        "mutates_ssss": false,
+        "examples": [
+          "present embeddings status --json"
+        ],
+        "next_commands": [
+          "present embeddings models --json",
+          "present embeddings benchmark --json"
+        ]
       },
       {
         "name": "models",
         "description": "List models on the endpoint and which can produce embeddings",
         "effect": "read",
-        "output": "json"
+        "output": "json",
+        "when_to_use": "List models on the endpoint and which can produce embeddings.",
+        "returns": {
+          "ok": "boolean",
+          "result": "json payload for embeddings models",
+          "meta": "owner, effect, duration_ms, warnings, and next_commands"
+        },
+        "mutates_ssss": false,
+        "examples": [
+          "present embeddings models --json"
+        ],
+        "next_commands": [
+          "present embeddings status --json"
+        ]
       },
       {
         "name": "pull",
         "description": "Pull an explicitly named local model onto the configured loopback endpoint",
         "effect": "write",
         "output": "json",
-        "timeout_ms": 600000
+        "timeout_ms": 600000,
+        "when_to_use": "Pull an explicitly named local model onto the configured loopback endpoint.",
+        "returns": {
+          "ok": "boolean",
+          "result": "json payload for embeddings pull",
+          "meta": "owner, effect, duration_ms, warnings, and next_commands"
+        },
+        "mutates_ssss": true,
+        "examples": [
+          "present embeddings pull --json"
+        ],
+        "next_commands": [
+          "present embeddings status --json"
+        ]
       },
       {
         "name": "benchmark",
         "description": "Measure latency per verified local embedding and project full-vault time",
         "effect": "read",
         "output": "json",
-        "timeout_ms": 300000
+        "timeout_ms": 300000,
+        "when_to_use": "Measure latency per verified local embedding and project full-vault time.",
+        "returns": {
+          "ok": "boolean",
+          "result": "json payload for embeddings benchmark",
+          "meta": "owner, effect, duration_ms, warnings, and next_commands"
+        },
+        "mutates_ssss": false,
+        "examples": [
+          "present embeddings benchmark --json"
+        ],
+        "next_commands": [
+          "present embeddings status --json"
+        ]
       },
       {
         "name": "coverage",
         "description": "How many vault nodes have a current, correct-width vector, and why the rest do not",
         "effect": "read",
-        "output": "json"
+        "output": "json",
+        "when_to_use": "How many vault nodes have a current, correct-width vector, and why the rest do not.",
+        "returns": {
+          "ok": "boolean",
+          "result": "json payload for embeddings coverage",
+          "meta": "owner, effect, duration_ms, warnings, and next_commands"
+        },
+        "mutates_ssss": false,
+        "examples": [
+          "present embeddings coverage --json"
+        ],
+        "next_commands": [
+          "present embeddings status --json"
+        ]
       }
     ]
   },
